@@ -1,0 +1,60 @@
+Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Lean 4.37.0-rc2 97c12b4b3a30da846df0acb6ea9bedffa21428ea
+Uncompressed SHA-256 881c9d059bae206fa8f4919ff858c9b9f7c2763cc288b2dfa908a78d9ec9469d
+Export rows 3650742
+Theorem declarations A16.reinhardt_explicit, A16.reinhardt16, A16.greatest_perimeter, A16.global_optimality, A16.perimeter_bracket, A16.root_exists, A16.root_spec, A16.root_isolate, A16.angle_bracket, A16.ba_strict_support, A16.ba_correspondence
+All axiom declarations Classical.choice, Quot.sound, propext
+Running leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker
+Running leanchecker-paranoid
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid
+Running nanoda_bin
+theorem A16.reinhardt16 :
+  And (A16.Equilateral16 A16.BA A16.side)
+    (And (Eq (A16.diameter16 A16.BA) (OfNat.ofNat 1))
+      (And (Eq (A16.perimeter16 A16.BA) (HMul.hMul (OfNat.ofNat 16) A16.side))
+        (forall {P : Fin (OfNat.ofNat 16) → Complex} {s : Real},
+        A16.Equilateral16 P s → LE.le (A16.diameter16 P) (OfNat.ofNat 1) → And
+          (LE.le (A16.perimeter16 P) (HMul.hMul (OfNat.ofNat 16) A16.side))
+          (Iff (Eq (A16.perimeter16 P) (HMul.hMul (OfNat.ofNat 16) A16.side))
+            (A16.Copy P A16.BA))))) :=
+  _
+
+theorem A16.greatest_perimeter :
+  IsGreatest
+    (Set.ofPred
+      (fun (L : Real) =>
+      Exists
+        (fun (P : Fin (OfNat.ofNat 16) → Complex) =>
+        Exists
+          (fun (s : Real) =>
+          And (A16.Equilateral16 P s)
+            (And (LE.le (A16.diameter16 P) (OfNat.ofNat 1)) (Eq (A16.perimeter16 P) L))))))
+    (HMul.hMul (OfNat.ofNat 16)
+      (Real.sqrt (HSub.hSub (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) A16.cStar)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 30677 declarations with no errors
+PASS nanoda_bin
+Running con-ron
+con-ron: accepted 29104 declarations (--verified)
+PASS con-ron
+Running con-leche
+con-leche: stats: phases: parse 1.0s (index 0.0s), check 4.6s
+con-leche: stats: check pool: 4.693s wall, 10 workers, 29105 records, busy 40.525s (86.3%); tail 0.732s after the last start, 10 busy then, 0.951s worker-time in it (12.9%)
+con-leche: accepted 29104 declarations (--verified)
+PASS con-leche
+Running lean4lean
+[anonymous]:thmDecl A16.WordCheck.screen._proof_1_1: lean4lean took 3053
+[anonymous]:thmDecl A16.back._proof_1_1: lean4lean took 1089
+checked 29101 declarations
+PASS lean4lean

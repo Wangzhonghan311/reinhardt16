@@ -1,0 +1,162 @@
+Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Dependency mathlib 4ff82958b7858075a295783dd7afde928a214438
+No built modules for Cli. Omitting this search path.
+Dependency LeanSearchClient ea7f49dfb79d83c4be55752d361cac9a90586fb4
+Dependency Qq 7a1919c71246628c549c802b971212a21af77eb3
+Dependency aesop b6c08e4ab3d2e53692e6ff1d59c05756b30633a7
+Dependency batteries 9366b6c3c179c5467e413af7137bd07c5e3b573b
+Dependency importGraph 8ed31b1765ebc5b43f2076e6c166c578db04cc12
+Dependency plausible 10a034bc597af9a00d9a375e525ec4a2cc927a07
+Dependency proofwidgets 5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a
+Checking WordCheck
+'A16.WordCheck.screen' does not depend on any axioms
+'A16.WordCheck.decode_shifts' does not depend on any axioms
+Checking Grid
+'A16.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.cut_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Radial
+'A16.sharp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.radial_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Closure
+'A16.projection_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signs
+'A16.back' does not depend on any axioms
+'A16.sign_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Polar
+'A16.polar_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Root
+'A16.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.perimeter_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.angle_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reference
+'A16.constructor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.polar_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frame
+Checking Strip
+'A16.Tangent.strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.Tangent.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ToPolar
+'A16.Tangent.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.Tangent.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Polygon
+'A16.Traversal.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.small_of_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Angles
+'A16.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Congruence
+'A16.Traversal.congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'A16.maximal_forces_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReferenceEdges
+'A16.qRef_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.refDir_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Feasibility
+'A16.reference_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.reference_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinganeAudet
+'A16.ba_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.ba_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.ba_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.ba_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global
+'A16.global_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support
+'A16.Fan.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.Left16.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strict
+'A16.ba_strict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.ba_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Vertices
+'A16.reinhardt16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A16.greatest_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Statement
+'A16.reinhardt_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.reinhardt_explicit :
+  have root := fun c =>
+    c ∈ Set.Ioo 0.9808 0.9809 ∧
+      4096 * c ^ 12 - 2048 * c ^ 11 - 12288 * c ^ 10 + 6656 * c ^ 9 + 12800 * c ^ 8 - 7680 * c ^ 7 - 4992 * c ^ 6 +
+                    3680 * c ^ 5 +
+                  192 * c ^ 4 -
+                592 * c ^ 3 +
+              192 * c ^ 2 -
+            14 * c -
+          1 =
+        0;
+  (∃! c, root c) ∧
+    ∀ (c : ℝ),
+      root c →
+        have t := Real.arccos c;
+        have s := √(2 - 2 * c);
+        have V := fun j => ↑(Real.sin (↑j * t)) + ↑(Real.cos (↑j * t)) * Complex.I;
+        have J := fun z => -(starRingEnd ℂ) z;
+        have w := V 1 - V 3 + V 4 - V 5;
+        have B :=
+          ![0, J (V 1 - V 2), J (V 1 - V 3), J w, w + V 7, w + V 6, w + V 5, V 1, V 0, J (V 1), J (w + V 5),
+            J (w + V 6), J (w + V 7), w, V 1 - V 3, V 1 - V 2];
+        have D := fun P => Metric.diam ((convexHull ℝ) (Set.range P));
+        have L := fun P => ∑ i, ‖P (i + 1) - P i‖;
+        have area := fun P i j => (P (i + 1) - P i).re * (P j - P i).im - (P (i + 1) - P i).im * (P j - P i).re;
+        Function.Injective B ∧
+          (∀ (i : Fin 16), ‖B (i + 1) - B i‖ = s) ∧
+            (∀ (i j : Fin 16), j ≠ i → j ≠ i + 1 → 0 < area B i j) ∧
+              D B = 1 ∧
+                L B = 16 * s ∧
+                  ∀ (P : Fin 16 → ℂ),
+                    Function.Injective P →
+                      (∃ d, ∀ (i : Fin 16), ‖P (i + 1) - P i‖ = d) →
+                        ((∀ (i j : Fin 16), 0 ≤ area P i j) ∨ ∀ (i j : Fin 16), area P i j ≤ 0) →
+                          D P ≤ 1 →
+                            L P ≤ 16 * s ∧
+                              (L P = 16 * s ↔
+                                ∃ k v z,
+                                  (∀ (i : Fin 16), P (k + i) = z + Complex.exp (↑v * Complex.I) * B i) ∨
+                                    ∀ (i : Fin 16), P (k - i) = z + Complex.exp (↑v * Complex.I) * B i)
+'A16.reinhardt_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.reinhardt16 :
+  A16.Equilateral16 A16.BA A16.side ∧
+    A16.diameter16 A16.BA = 1 ∧
+      A16.perimeter16 A16.BA = 16 * A16.side ∧
+        ∀ (P : Fin 16 → ℂ) (s : ℝ),
+          A16.Equilateral16 P s →
+            A16.diameter16 P ≤ 1 →
+              A16.perimeter16 P ≤ 16 * A16.side ∧ (A16.perimeter16 P = 16 * A16.side ↔ A16.Copy P A16.BA)
+'A16.reinhardt16' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.greatest_perimeter :
+  IsGreatest {L | ∃ P s, A16.Equilateral16 P s ∧ A16.diameter16 P ≤ 1 ∧ A16.perimeter16 P = L}
+    (16 * √(2 - 2 * A16.cStar))
+'A16.greatest_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.global_optimality :
+  A16.Convex16 A16.binganeAudet A16.side ∧
+    A16.Small A16.binganeAudet ∧
+      ‖A16.binganeAudet 8 - A16.binganeAudet 0‖ = 1 ∧
+        A16.perimeter A16.binganeAudet = 16 * A16.side ∧
+          ∀ (p : ℤ → ℂ) (s : ℝ),
+            A16.Convex16 p s →
+              A16.Small p →
+                A16.perimeter p ≤ 16 * A16.side ∧ (A16.perimeter p = 16 * A16.side ↔ A16.Congruent p A16.binganeAudet)
+'A16.global_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.perimeter_bracket :
+  3.135287888088616366393736828122257700373794430424413848424528355330621292721269389513997858 < 16 * A16.side ∧
+    16 * A16.side < 3.135287888088616366393736828122257700373794430424413848424528355330621292721269389513997859
+'A16.perimeter_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.root_exists : ∃! c, c ∈ Set.Ioo 0.9808 0.9809 ∧ A16.poly c = 0
+'A16.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.root_spec : A16.cStar ∈ Set.Ioo 0.9808 0.9809 ∧ A16.poly A16.cStar = 0
+'A16.root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.root_isolate :
+  0.9808007223804781715147000791153606763431923196236560386965962158846959634666345255644523593842420117570605185826569271477755991576 <
+      A16.cStar ∧
+    A16.cStar <
+      0.9808007223804781715147000791153606763431923196236560386965962158846959634666345255644523593842420117570605185826569271477755991577
+'A16.root_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.angle_bracket : 0.19627037213032 < A16.tStar ∧ A16.tStar < 0.19627037213033
+'A16.angle_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.ba_strict_support {i j : Fin 16} (h : j ≠ i) (h' : j ≠ i + 1) :
+  0 < A16.det (A16.step16 A16.BA i) (A16.BA j - A16.BA i)
+'A16.ba_strict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+A16.ba_correspondence (i : Fin 16) : A16.edge A16.binganeAudet ↑↑(A16.correspondence i) = A16.signedRef ↑i
+'A16.ba_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All 23 modules rebuilt from source. Axiom lists checked.
+Export completed.

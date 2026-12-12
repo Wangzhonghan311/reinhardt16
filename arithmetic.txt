@@ -1,0 +1,15 @@
+Unique root c in (0.9808, 0.9809). All nonconstant shifted coefficients positive.
+Floor of 10^130 c = 9808007223804781715147000791153606763431923196236560386965962158846959634666345255644523593842420117570605185826569271477755991576
+Perimeter lies strictly between
+  3.135287888088616366393736828122257700373794430424413848424528355330621292721269389513997858
+  3.135287888088616366393736828122257700373794430424413848424528355330621292721269389513997859
+Reference radius 0.991900289 < R < 0.991900291. All radial and sine-tail bounds pass.
+Strip, chord, total mass, sign bound and strict separation 0.0456 pass.
+Ternary screen (y, Y, smallest and second smallest absolute X):
+  --+00++ 91 7513 12487
+  -0+-+0- 80 824 16132
+  0-0-+++ 47 2791 5013
+  +-00-00 27 2841 5831
+Unique normalized pair 0-000+0 -0+-+0- and shifts 8,7,23,24.
+All 65536 raw words independently checked. Exactly 32 shifts pass.
+PASS. All finite checks in REPORT.md succeeded.

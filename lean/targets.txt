@@ -1,0 +1,11 @@
+A16.reinhardt_explicit
+A16.reinhardt16
+A16.greatest_perimeter
+A16.global_optimality
+A16.perimeter_bracket
+A16.root_exists
+A16.root_spec
+A16.root_isolate
+A16.angle_bracket
+A16.ba_strict_support
+A16.ba_correspondence
