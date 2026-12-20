@@ -1,6 +1,6 @@
 # The maximum perimeter of a convex equilateral 16-gon of diameter at most one
 
-Zhonghan Wang (project maintainer) · 12 December 2026
+Zhonghan Wang · 12 December 2026
 
 Among convex equilateral polygons with sixteen vertices and diameter at most one, the polygon constructed by Bingane and Audet uniquely maximizes the perimeter up to congruence. We use the difference body to bound radial displacements, reduce the possible edge signs to a single orbit and obtain rigidity from the closure equation. A Lean 4 proof covers both orientations and permits collinear boundary vertices.
 
@@ -248,4 +248,4 @@ The proof builds on an earlier exploratory polar reduction from this project. It
 
 ## Contributions
 
-Codex developed the proof from an exploratory polar reduction, produced the Lean formalization and verification scripts, and drafted the text. This is a computational research preprint. It has not been peer reviewed.
+Zhonghan Wang led the research, set its direction and specified the verification requirements. He takes responsibility for the paper. OpenAI Codex contributed to the development of the proof from an exploratory polar reduction, produced the Lean formalization and verification scripts, and drafted the manuscript. This is a computational research preprint. It has not been peer reviewed.
